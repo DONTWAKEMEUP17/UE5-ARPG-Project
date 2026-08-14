@@ -1,8 +1,8 @@
 {
 	"FileVersion": 3,
 	"EngineAssociation": "5.4",
-	"Category": "",
-	"Description": "",
+	"Category": "Games",
+	"Description": "Blueprint-driven third-person action RPG graduation project.",
 	"Plugins": [
 		{
 			"Name": "ModelingToolsEditorMode",
