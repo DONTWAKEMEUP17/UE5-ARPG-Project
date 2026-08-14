@@ -1,14 +1,33 @@
-Binaries
-DerivedDataCache
-Intermediate
-Saved
-.vscode
-.vs
-*.VC.db
+# Unreal-generated directories
+/Binaries/
+/DerivedDataCache/
+/Intermediate/
+/Saved/
+Plugins/*/Binaries/
+Plugins/*/Intermediate/
+
+# Generated IDE project files
+/.vs/
+/.vscode/
+/.idea/
+*.code-workspace
+*.sln
+*.suo
 *.opensdf
 *.opendb
 *.sdf
-*.sln
-*.suo
+*.VC.db
+*.VC.opendb
 *.xcodeproj
 *.xcworkspace
+
+# Per-user Unreal Editor state
+/Config/DefaultEditorPerProjectUserSettings.ini
+
+# Operating-system and temporary files
+.DS_Store
+Thumbs.db
+Desktop.ini
+*.log
+*.tmp
+*~
