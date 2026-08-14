@@ -1,4 +1,4 @@
-# Save My RPG
+# RPG game demo
 
 A Blueprint-driven third-person action RPG prototype built in Unreal Engine
 5.4. The project combines melee and ranged combat, stealth actions, AI,
