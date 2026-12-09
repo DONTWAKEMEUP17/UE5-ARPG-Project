@@ -31,3 +31,7 @@ Desktop.ini
 *.log
 *.tmp
 *~
+
+# Local recovery experiments and archives (not project source)
+/RecoveryTest/
+/FEATURE_INVENTORY.txt

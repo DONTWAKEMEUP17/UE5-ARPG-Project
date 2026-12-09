@@ -19,6 +19,23 @@ as an undergraduate graduation project.
 | Main project | `SaveMyRPG.uproject` |
 | Default map | `Content/ThirdPerson/Maps/ThirdPersonMap.umap` |
 
+## Recovered Desert map
+
+Development year: **2025**. `Content/Levels/Desert.umap` survives and loads in
+UE 5.4.4 with the **Water** and **Landmass** plugins enabled in the project.
+The restored configuration is included in `SaveMyRPG.uproject`; no project C++
+module is required. The developer also confirmed the scene opens visually.
+
+Open `SaveMyRPG.uproject`, then open `Content/Levels/Desert` in the Content
+Browser. The default startup map remains `ThirdPersonMap`. Use **Selected
+Viewport** Play mode to control the player; Simulate mode does not automatically
+possess the player character.
+
+Known follow-up issues: Water collision-profile configuration and quest-widget
+unknown-structure errors. Successful map loading is not a complete gameplay test.
+See [Project investigation](docs/PROJECT_INVENTORY.md) for evidence and limits.
+Local `RecoveryTest/` copies, archives and generated files are excluded from Git.
+
 ## Portfolio focus
 
 The project is presented for its Blueprint gameplay architecture and systems
