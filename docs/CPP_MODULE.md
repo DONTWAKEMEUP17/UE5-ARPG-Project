@@ -53,3 +53,5 @@ Editor 构建成功，MSVC 14.38 / SDK 22621，生成 `UnrealEditor-SaveMyRPG.dl
 后续属性组件迁移应另立检查点，先验证独立逻辑，再逐步接入角色、UI 和存档。
 
 第二次带界面启动已完成：日志再次出现模块加载标记，Desert 地图加载结束并完成初始化；内置 MapCheck 为 0 错误/0 警告（这不抵消启动时已有的任务结构体/水体错误）。编辑器保持打开，未触发 Play 或资源保存。VS Code 项目生成退出码 0。
+
+下一阶段已增加独立属性组件，尚未接入 Blueprint，见 [RPGStatsComponent 阅读指南](RPG_STATS_COMPONENT.md)。前述“没有属性类”描述的是最小模块检查点。
