@@ -23,5 +23,12 @@
 			"Name": "Landmass",
 			"Enabled": true
 		}
+	],
+	"Modules": [
+		{
+			"Name": "SaveMyRPG",
+			"Type": "Runtime",
+			"LoadingPhase": "Default"
+		}
 	]
 }

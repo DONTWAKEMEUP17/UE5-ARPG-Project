@@ -13,7 +13,7 @@ as an undergraduate graduation project.
 | | |
 | --- | --- |
 | Engine | Unreal Engine 5.4 |
-| Implementation | Blueprint-first; no C++ module is required |
+| Implementation | Blueprint gameplay; minimal C++ startup module |
 | Rendering target | Desktop, DirectX 12 / Shader Model 6 |
 | Source control | Git with Git LFS for Unreal content |
 | Main project | `SaveMyRPG.uproject` |
@@ -113,7 +113,8 @@ then run **Fix Up Redirectors in Folder** and verify every affected map.
 
 ### Prerequisites
 
-- Unreal Engine 5.4
+- Unreal Engine 5.4 (validated with 5.4.4)
+- Windows C++ toolchain: VS 2022 Build Tools, MSVC 14.38, Windows SDK 22621, .NET Framework 4.8 SDK
 - Git
 - [Git LFS](https://git-lfs.com/)
 - A machine capable of running the UE5 desktop renderer
@@ -127,8 +128,11 @@ cd UE5-ARPG-Project
 git lfs pull
 ```
 
-Open `SaveMyRPG.uproject` in Unreal Engine 5.4 and allow the editor to compile
-shaders. The primary level is `ThirdPerson/Maps/ThirdPersonMap`.
+Build `SaveMyRPGEditor Win64 Development` with UE 5.4 Build.bat before opening
+`SaveMyRPG.uproject` on a fresh checkout; compiled binaries are not versioned.
+Allow the editor to compile shaders. The default level remains
+`ThirdPerson/Maps/ThirdPersonMap`. See [C++ module guide](docs/CPP_MODULE.md)
+for file responsibilities, the build command, and validation limits.
 
 Input is implemented with Enhanced Input. The mapping context and individual
 actions are under `Content/ThirdPerson/Input/`; bindings are best reviewed in

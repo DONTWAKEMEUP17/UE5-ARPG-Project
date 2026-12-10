@@ -35,3 +35,6 @@ Desktop.ini
 # Local recovery experiments and archives (not project source)
 /RecoveryTest/
 /FEATURE_INVENTORY.txt
+
+# UnrealBuildTool-generated VS Code search exclusions
+/.ignore
