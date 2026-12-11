@@ -1,5 +1,9 @@
 # Architecture
 
+For the current C++/Blueprint migration and validation status, see the
+[system status table](../README.md#gameplay-systems-and-implementation-status).
+The Blueprint inventory below describes the legacy architecture.
+
 Save My RPG is a Blueprint-first Unreal Engine 5.4 project. The architecture
 below is reconstructed from the project's asset inventory. Binary Blueprint
 connections and runtime behavior should be confirmed in Unreal Editor before

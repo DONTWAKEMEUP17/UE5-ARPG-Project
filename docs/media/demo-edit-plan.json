@@ -1,0 +1,212 @@
+{
+  "title": "Save My RPG",
+  "author": "Xiaoyu Zhong",
+  "status": "Gameplay portfolio review draft",
+  "resolution": [
+    1920,
+    1080
+  ],
+  "fps": 30,
+  "duration": 101,
+  "audio": "Original clip audio, short fades, no added music; not reviewed for speech",
+  "cpp_footage_included": false,
+  "segments": [
+    {
+      "index": 0,
+      "clip_id": 9,
+      "source_name": "地牢.mp4",
+      "in": 63,
+      "duration": 6,
+      "timeline_start": 0,
+      "label": "DUNGEON EXPLORATION",
+      "detail": "A Blueprint-driven RPG prototype",
+      "crop_xywh": [
+        16,
+        164,
+        2208,
+        1008
+      ]
+    },
+    {
+      "index": 1,
+      "clip_id": 4,
+      "source_name": "combo.mp4",
+      "in": 8.5,
+      "duration": 7,
+      "timeline_start": 6,
+      "label": "MELEE COMBAT",
+      "detail": "Combo attacks and dodge movement",
+      "crop_xywh": [
+        16,
+        164,
+        1944,
+        1008
+      ]
+    },
+    {
+      "index": 2,
+      "clip_id": 11,
+      "source_name": "翻墙+暗杀.mp4",
+      "in": 4.5,
+      "duration": 10,
+      "timeline_start": 13,
+      "label": "TRAVERSAL & STEALTH",
+      "detail": "Vaulting and paired assassination",
+      "crop_xywh": [
+        16,
+        164,
+        1944,
+        1008
+      ]
+    },
+    {
+      "index": 3,
+      "clip_id": 3,
+      "source_name": "bow.mp4",
+      "in": 16,
+      "duration": 9,
+      "timeline_start": 23,
+      "label": "RANGED COMBAT",
+      "detail": "Bow aiming and shooting",
+      "crop_xywh": [
+        16,
+        164,
+        1944,
+        1008
+      ]
+    },
+    {
+      "index": 4,
+      "clip_id": 6,
+      "source_name": "npc听觉.mp4",
+      "in": 14,
+      "duration": 8,
+      "timeline_start": 32,
+      "label": "AI PERCEPTION",
+      "detail": "Hearing-driven investigation",
+      "crop_xywh": [
+        16,
+        164,
+        1944,
+        1008
+      ]
+    },
+    {
+      "index": 5,
+      "clip_id": 7,
+      "source_name": "npc追逐.mp4",
+      "in": 9,
+      "duration": 7,
+      "timeline_start": 40,
+      "label": "AI PURSUIT",
+      "detail": "Target detection and chase behaviour",
+      "crop_xywh": [
+        16,
+        164,
+        1944,
+        1008
+      ]
+    },
+    {
+      "index": 6,
+      "clip_id": 8,
+      "source_name": "Shields.mp4",
+      "in": 13,
+      "duration": 6,
+      "timeline_start": 47,
+      "label": "DEFENSIVE COMBAT",
+      "detail": "Shield blocking and movement",
+      "crop_xywh": [
+        16,
+        164,
+        1944,
+        1008
+      ]
+    },
+    {
+      "index": 7,
+      "clip_id": 2,
+      "source_name": "boss.mp4",
+      "in": 7,
+      "duration": 7,
+      "timeline_start": 53,
+      "label": "BOSS ENCOUNTER",
+      "detail": "Combat behaviour and boss health display",
+      "crop_xywh": [
+        16,
+        164,
+        1944,
+        1008
+      ]
+    },
+    {
+      "index": 8,
+      "clip_id": 5,
+      "source_name": "equipment.mp4",
+      "in": 18,
+      "duration": 8,
+      "timeline_start": 60,
+      "label": "EQUIPMENT INTERFACE",
+      "detail": "Runtime equipment selection and character preview",
+      "crop_xywh": [
+        16,
+        164,
+        1944,
+        1008
+      ]
+    },
+    {
+      "index": 9,
+      "clip_id": 1,
+      "source_name": "animals.mp4",
+      "in": 3,
+      "duration": 9,
+      "timeline_start": 68,
+      "label": "ANIMALS",
+      "detail": "Animal actors in the gameplay test environment",
+      "crop_xywh": [
+        16,
+        164,
+        1944,
+        1008
+      ]
+    },
+    {
+      "index": 10,
+      "clip_id": 10,
+      "source_name": "恢复之后的dessert.mp4",
+      "in": 244,
+      "duration": 8,
+      "timeline_start": 77,
+      "label": "QUEST INTERACTION",
+      "detail": "Chest interaction and objective feedback",
+      "crop_xywh": [
+        12,
+        110,
+        1616,
+        700
+      ]
+    },
+    {
+      "index": 11,
+      "clip_id": 13,
+      "source_name": "49秒之后.mp4",
+      "in": 45,
+      "duration": 8,
+      "timeline_start": 85,
+      "label": "DAY-NIGHT CYCLE",
+      "detail": "Dynamic sunlight and sky transition in the restored Desert level",
+      "crop_xywh": [
+        12,
+        110,
+        1616,
+        700
+      ]
+    }
+  ],
+  "revision_note": "RPG display wording; Animals source 3-12s; day-night source 45-53s; 8s systems card appended to the public export.",
+  "gameplay_duration": 93,
+  "systems_card_duration": 8,
+  "export": "SaveMyRPG_RPG_Demo_101s.mp4",
+  "audio_review": "Original clip audio retained, not manually auditioned."
+}

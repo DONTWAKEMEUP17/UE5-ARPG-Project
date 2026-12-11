@@ -1,3 +1,24 @@
+# RPG demo checkpoint
+
+Current export: [SaveMyRPG_RPG_Demo_101s.mp4](SaveMyRPG_RPG_Demo_101s.mp4).
+H.264/AAC, 1920x1080, 30 fps, approximately 101 seconds; tracked with Git LFS.
+
+The original 12 recordings plus a newer day/night clip remain in the developer's
+local demo folder. Edits and intermediate files remain under ignored RecoveryTest.
+Only this final selected cut, preview, system card and source-name/time-range edit
+list are versioned. Source files are not embedded in the edit list or uploaded.
+
+The gameplay cut is 93 seconds plus an 8-second system card. Animals uses source
+3-12s; the day/night ending uses 45-53s of `49秒之后.mp4`, excluding the return to
+editor at 54s. Editor side panels were cropped; HUD and some debug lines remain.
+
+Original audio is retained; no music was added. Audio has not been manually
+reviewed end-to-end. Full-file video/audio decoding passed before this checkpoint.
+The reel shows primarily Blueprint gameplay, not a complete native player migration.
+The system card separately identifies the tested C++ attribute/persistence work.
+
+## Earlier capture guidance
+
 # Portfolio media capture guide
 
 The repository currently contains no representative gameplay screenshots or
