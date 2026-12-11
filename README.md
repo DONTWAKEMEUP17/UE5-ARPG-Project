@@ -36,6 +36,16 @@ unknown-structure errors. Successful map loading is not a complete gameplay test
 See [Project investigation](docs/PROJECT_INVENTORY.md) for evidence and limits.
 Local `RecoveryTest/` copies, archives and generated files are excluded from Git.
 
+## Standalone C++ stats test
+
+The `codex/player-stats-cpp` development branch includes a standalone attributes
+component and an isolated Blueprint/UMG test. After building the Editor target,
+open `Content/Tests/L_StatsTest`, run Selected Viewport Play, and click the game
+viewport. **H** removes 25 health; **J** restores 25. The test displays health
+changes in text and a progress bar. Existing player Blueprints are not migrated.
+See the [stats component guide](docs/RPG_STATS_COMPONENT.md) for rules, automated
+checks, manual verification and remaining integration work.
+
 ## Portfolio focus
 
 The project is presented for its Blueprint gameplay architecture and systems

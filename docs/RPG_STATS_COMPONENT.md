@@ -72,3 +72,18 @@
 ## 当前验证状态
 
 UnrealHeaderTool 和 C++ 编译通过。首次链接被仍打开的编辑器占用 DLL 阻止，用户正常关闭后重新链接成功（构建退出码 0）。独立测试全部通过，结果保存在 `RecoveryTest/ModuleValidation/stats-test-result.json`；测试命令整体退出码为 1，仅因原有 Water 碰撞配置缺失，脚本本身执行成功，无断言异常。没有加载或保存现有地图/Blueprint，没有把新组件接入任何 Actor。
+
+
+## 独立 Blueprint / 血条测试检查点
+
+开发者完成并手动确认了按键扣血/恢复、屏幕打印以及 Progress Bar 随数值变化。测试 Actor、Widget 和测试地图已分别编译/保存；文件检查确认了组件、OnHealthChanged、Widget 创建/显示、UpdateHealth 和 SetPercent 的引用。本次没有重新进行自动化 UI 操作或完整游戏回归，手动运行结果来自开发者确认。
+
+| 资源 | 职责 |
+|---|---|
+| `Content/Tests/BP_StatsTestActor.uasset` | 持有独立 RPGStatsComponent，接收测试按键，绑定生命变化并驱动测试界面。 |
+| `Content/Tests/WB_StatsTest.uasset` | 独立血条界面，UpdateHealth 计算生命比例并调用 HealthBar 的 SetPercent。 |
+| `Content/Tests/L_StatsTest.umap` | 隔离测试关卡，包含测试 Actor。 |
+
+在 UE 5.4.4 中先编译项目的 SaveMyRPGEditor 目标，再打开 L_StatsTest，以 Selected Viewport Play 运行并点击游戏画面。H 扣除 25 生命，J 恢复 25；初始满血，生命变化驱动打印和血条。角色正式接入、存档迁移、多人复制等仍未进行。
+
+这些 .uasset / .umap 使用 Git LFS。只在开发分支保存此检查点，不自动合并到 master；旧地图恢复历史保留。
