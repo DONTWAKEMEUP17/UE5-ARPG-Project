@@ -8,6 +8,8 @@ single playable graduation-project prototype.
 Developed by **Xiaoyu Zhong** ([DONTWAKEMEUP17](https://github.com/DONTWAKEMEUP17))
 as an undergraduate graduation project.
 
+**[Watch the gameplay demo on YouTube (1:41)](https://youtu.be/ZbrUgw7z-nw)**
+
 ## Project snapshot
 
 | | |
@@ -165,9 +167,9 @@ Unreal Editor because they are stored in binary assets.
 
 ## Media
 
-[![Save My RPG gameplay demo](docs/media/demo-preview.jpg)](docs/media/SaveMyRPG_RPG_Demo_101s.mp4)
+[![Save My RPG gameplay demo](docs/media/demo-preview.jpg)](https://youtu.be/ZbrUgw7z-nw)
 
-**[Watch / download the RPG demo (101 seconds, 1080p)](docs/media/SaveMyRPG_RPG_Demo_101s.mp4)**
+**[Watch on YouTube (101 seconds)](https://youtu.be/ZbrUgw7z-nw)** · [Download the 1080p video](docs/media/SaveMyRPG_RPG_Demo_101s.mp4)
 
 Gameplay footage is primarily Blueprint-driven. The ending system card identifies
 validated native attributes/persistence and marks full player integration as in

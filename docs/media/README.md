@@ -1,5 +1,7 @@
 # RPG demo checkpoint
 
+Watch online: [Save My RPG gameplay demo on YouTube](https://youtu.be/ZbrUgw7z-nw).
+
 Current export: [SaveMyRPG_RPG_Demo_101s.mp4](SaveMyRPG_RPG_Demo_101s.mp4).
 H.264/AAC, 1920x1080, 30 fps, approximately 101 seconds; tracked with Git LFS.
 
