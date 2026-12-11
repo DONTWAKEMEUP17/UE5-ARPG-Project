@@ -139,3 +139,39 @@ int32 URPGStatsComponent::IncreaseXP(double Amount)
     OnExperienceChanged.Broadcast(XP, MaxXP);
     return LevelsGained;
 }
+
+FRPGStatsSnapshot URPGStatsComponent::GetStatsSnapshot() const
+{
+    FRPGStatsSnapshot Snapshot;
+    Snapshot.CurrentHealth = CurrentHealth;
+    Snapshot.MaxHealth = MaxHealth;
+    Snapshot.CurrentStamina = CurrentStamina;
+    Snapshot.MaxStamina = MaxStamina;
+    Snapshot.XP = XP;
+    Snapshot.MaxXP = MaxXP;
+    Snapshot.Level = Level;
+    return Snapshot;
+}
+
+bool URPGStatsComponent::RestoreStats(const FRPGStatsSnapshot& Snapshot)
+{
+    if (!Snapshot.IsValid())
+    {
+        return false;
+    }
+
+    CurrentHealth = Snapshot.CurrentHealth;
+    MaxHealth = Snapshot.MaxHealth;
+    CurrentStamina = Snapshot.CurrentStamina;
+    MaxStamina = Snapshot.MaxStamina;
+    XP = Snapshot.XP;
+    MaxXP = Snapshot.MaxXP;
+    Level = Snapshot.Level;
+
+    // Loading establishes state, not a new gameplay death, depletion or level-up.
+    // Consumers can read GetLevel() when processing the experience refresh.
+    OnHealthChanged.Broadcast(CurrentHealth, MaxHealth);
+    OnStaminaChanged.Broadcast(CurrentStamina, MaxStamina);
+    OnExperienceChanged.Broadcast(XP, MaxXP);
+    return true;
+}

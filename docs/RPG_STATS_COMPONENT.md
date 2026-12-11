@@ -87,3 +87,22 @@ UnrealHeaderTool 和 C++ 编译通过。首次链接被仍打开的编辑器占�
 在 UE 5.4.4 中先编译项目的 SaveMyRPGEditor 目标，再打开 L_StatsTest，以 Selected Viewport Play 运行并点击游戏画面。H 扣除 25 生命，J 恢复 25；初始满血，生命变化驱动打印和血条。角色正式接入、存档迁移、多人复制等仍未进行。
 
 这些 .uasset / .umap 使用 Git LFS。只在开发分支保存此检查点，不自动合并到 master；旧地图恢复历史保留。
+
+
+## 属性快照与独立 C++ 存读档
+
+`FRPGStatsSnapshot` 是 BlueprintType 结构体，保存当前/最大生命、当前/最大体力、当前/最大经验与等级。`GetStatsSnapshot` 返回副本；`RestoreStats` 先校验整个快照，非法数据返回 false，不修改任何属性。有效恢复一次性写入全部数值并通知生命、体力和经验刷新，不重播死亡/体力耗尽/升级表现。等级 UI 可在经验刷新通知后调用 GetLevel。
+
+新增文件：`RPGStatsSnapshot.h`、`RPGStatsSaveGame.h`、`RPGStatsSaveLibrary.h/.cpp`。存档职责在函数库，属性组件本身没有文件访问。SaveVersion 当前为 1；拒绝其他版本和类型，不尝试自动迁移。
+
+可在 Blueprint 搜索 `Save Stats` / `Load Stats`，Component 接 C++ 属性组件，SlotName 使用 `RPGStats_Cpp`，UserIndex 0。它们返回 bool；失败不能当成成功。工具明确拒绝旧 `save1` 槽、空名字和路径分隔符，并在覆盖前确认已有存档是相同格式。新格式只含属性，不含装备、任务、位置或世界数据。现有 Blueprint GameMode 的存读档尚未替换。
+
+验证：Editor 构建退出码 0；原有 10 组测试加上 6 组快照/持久化测试全部通过，包括副本隔离、恢复的原子拒绝、恢复不重播表现、磁盘往返、缺失/其他类型存档拒绝、save1 保护。临时测试槽随机命名，测试结束已删除，旧 save1 未修改。未知 SaveVersion 拒绝分支有代码检查，本次没有通过反射修改只读版本字段做运行测试。测试引擎整体退出码 1，来自原有 Water 碰撞错误；另有一次预期的缺失测试槽读取警告。独立测试结果不是完整游戏回归。
+
+测试方法修正：UE Python 对结构体 NaN 编辑未实际写入，改用确认读回成功的 Infinity/越界值；保持存档版本元数据只读，最终使用 UE 支持的 SaveGame API 创建其他类型临时存档，未保留对存档字节的修改代码。失败测试会写入 passed=false，避免沿用旧成功 JSON。
+
+## 下一阶段：玩家接入尚未完成
+
+先从玩家生命值链路接入并验证，再迁移体力、经验、旧 HUD 和正式存档调用。不要在保留旧扣血的同时再调用 C++ 扣血，也不要仅添加组件就宣称迁移完成。旧 BPC_PlayerStats 还被 AI/Dummy/GameMode 引用，不能直接删除。为了避免旅行前扩大故障范围，可先在测试地图验证角色副本，再决定替换正式角色。
+
+当前可用于作品集的事实：已实现事件驱动 C++ 属性组件、保留剩余经验的连续升级、独立属性存读档；已通过自动化测试和独立 Blueprint/UMG 手动演示。尚不能声称完整玩家迁移或战斗核心 C++ 改造已完成。

@@ -2,6 +2,7 @@
 
 #include "CoreMinimal.h"
 #include "Components/ActorComponent.h"
+#include "RPGStatsSnapshot.h"
 // UE generates reflection code for this class. Keep this as the last include.
 #include "RPGStatsComponent.generated.h"
 
@@ -70,6 +71,13 @@ public:
     /** Preserves excess XP; returns the number of levels gained. */
     UFUNCTION(BlueprintCallable, Category="RPG|Experience")
     int32 IncreaseXP(double Amount);
+
+    UFUNCTION(BlueprintPure, Category="RPG|Save")
+    FRPGStatsSnapshot GetStatsSnapshot() const;
+
+    /** Validates all values before changing anything; refreshes UI without replaying death/level-up effects. */
+    UFUNCTION(BlueprintCallable, Category="RPG|Save")
+    bool RestoreStats(const FRPGStatsSnapshot& Snapshot);
 
     UPROPERTY(BlueprintAssignable, Category="RPG|Events")
     FRPGResourceChanged OnHealthChanged;
